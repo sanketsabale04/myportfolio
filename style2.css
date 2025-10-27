@@ -1,0 +1,274 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Times New Roman", Times, serif;
+}
+
+body {
+  background: #f5f7fa;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.8;
+}
+
+/* Header */
+header {
+  background: #0a192f;
+  color: #fff;
+  padding: 1rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+nav {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+nav h1 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Nav Links */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  transition: all 0.4s ease;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #ccd6f6;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  font-size: 1.1rem;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: #64ffda;
+}
+
+/* Hamburger Menu */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  width: 28px;
+  height: 20px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 3px;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.4s;
+}
+
+.menu-toggle.open span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.open span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* About Section */
+.about-hero {
+  text-align: center;
+  padding: 5rem 2rem 3rem;
+  background-color: #eaf4f4;
+  color: #0a192f;
+}
+
+.about-hero h2 {
+  font-size: 2.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.about-hero p {
+  font-size: 1.15rem;
+  color: #333;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 4rem auto;
+  padding: 0 3rem;
+}
+
+.about-content h3 {
+  font-size: 1.9rem;
+  color: #0a192f;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.about-content p {
+  font-size: 1.15rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+  text-align: justify;
+}
+
+.about-info {
+  margin-top: 2.5rem;
+}
+
+.about-info h4 {
+  font-size: 1.4rem;
+  color: #0a192f;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.about-info ul {
+  list-style: disc;
+  margin-left: 2rem;
+  color: #333;
+}
+
+.about-info ul li {
+  margin-bottom: 0.5rem;
+}
+
+/* Social Links */
+.social-icons {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.social-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.social-logo:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(100, 255, 218, 0.6);
+}
+
+/* Footer */
+footer {
+  background: #0a192f;
+  color: #a8b2d1;
+  text-align: center;
+  padding: 1.2rem;
+  font-size: 1rem;
+  margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about-content {
+    padding: 0 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  nav ul {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    width: 100%;
+    background: #0a192f;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  nav ul.show-menu {
+    max-height: 300px;
+    padding: 1rem 0;
+  }
+
+  .about-hero {
+    padding: 3rem 1rem 2rem;
+  }
+
+  .about-hero h2 {
+    font-size: 1.9rem;
+  }
+
+  .about-hero p {
+    font-size: 1.05rem;
+    padding: 0 1rem;
+  }
+
+  .about-content {
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+  }
+
+  .about-content h3 {
+    font-size: 1.6rem;
+  }
+
+  .about-content p {
+    font-size: 1.05rem;
+  }
+
+  .about-info h4 {
+    font-size: 1.2rem;
+  }
+
+  .social-icons {
+    gap: 20px;
+  }
+
+  .social-logo {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero {
+    padding: 2.5rem 1rem;
+  }
+
+  .about-content {
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .about-content p {
+    line-height: 1.7;
+  }
+
+  .about-info h4 {
+    margin-top: 1.5rem;
+  }
+
+  .social-icons {
+    margin-top: 2rem;
+  }
+}
